@@ -83,6 +83,7 @@ module.exports = async function handler(req, res) {
     res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
     return res.status(200).json({ location, events });
   } catch (error) {
-    return res.status(502).json({ error: 'Não foi possível consultar eventos agora. Tente novamente em instantes.' });
+    console.error('event-search-failed', error);
+    return res.status(502).json({ error: 'Não foi possível consultar eventos agora. Tente novamente em instantes.', detail: String(error?.message || error) });
   }
 };
